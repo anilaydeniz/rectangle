@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rectangle Area - 22050504045</title>
+    <script src="https://cdn.jsdelivr.net/npm/ethers/dist/ethers.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 40px auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        .row {
+            margin: 10px 0;
+        }
+        label {
+            display: inline-block;
+            width: 100px;
+        }
+        input {
+            width: 200px;
+            padding: 4px;
+        }
+        button {
+            margin-top: 5px;
+            padding: 6px 12px;
+        }
+        #log {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Rectangle Area - 22050504045</h1>
+
+<div class="row">
+    <button id="btnConnect">Connect Wallet</button>
+</div>
+
+<div class="row">
+    <label for="widthInput">Width:</label>
+    <input type="number" id="widthInput" min="1" placeholder="Enter width">
+    <button id="btnSetWidth">Set Width 22050504045</button>
+</div>
+
+<div class="row">
+    <label for="heightInput">Height:</label>
+    <input type="number" id="heightInput" min="1" placeholder="Enter height">
+    <button id="btnSetHeight">Set Height 22050504045</button>
+</div>
+
+<div class="row">
+    <button id="btnArea">Area 22050504045</button>
+</div>
+
+<div id="log">Status messages will appear here...</div>
+
+<script>
+    // --- 1) BURAYA KENDİ CONTRACT ADRESİNİ YAZ ---
+    const contractAddress ="0xDC6861d783F966d0948C383681F7166e5401c2c1"; // Örn: 0x1234...
+
+    // --- 2) BURAYA REMIX'TEN ALDIĞIN ABI'YI YAPIŞTIR ---
+    const contractABI = [
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "h",
+				"type": "uint256"
+			}
+		],
+		"name": "setHeight",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [
+			{
+				"internalType": "uint256",
+				"name": "w",
+				"type": "uint256"
+			}
+		],
+		"name": "setWidth",
+		"outputs": [],
+		"stateMutability": "nonpayable",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "area",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "getHeight",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	},
+	{
+		"inputs": [],
+		"name": "getWidth",
+		"outputs": [
+			{
+				"internalType": "uint256",
+				"name": "",
+				"type": "uint256"
+			}
+		],
+		"stateMutability": "view",
+		"type": "function"
+	}
+]
+
+    // Butonlara tıklama olaylarını bağla
+    document.getElementById("btnConnect").addEventListener("click", connectWallet);
+    document.getElementById("btnSetWidth").addEventListener("click", setWidth);
+    document.getElementById("btnSetHeight").addEventListener("click", setHeight);
+    document.getElementById("btnArea").addEventListener("click", getArea);
+</script>
+
+</body>
+</html>
